@@ -305,9 +305,9 @@ Quererte sin dejar de ser yo. Estar, sin asfixiarte.`
   {
     tipo:"carta",
     pregunta:
-`Dices que eres fría, que estás en un mal momento. Yo nunca sentí ese frío.
+`Dices que eres fría y que estás en un mal momento. Sentí ese frío y me alejé.
 
-Donde otros ven hielo, yo sentí calor. El mar en invierno también es mar, y a mí me gusta igual.`
+Hoy no sé si era frío de verdad, o solo tu mal momento que yo no supe acompañar. El mar en invierno también es mar, y quizás solo no supe quedarme en su orilla.`
   },
   // 11 · pregunta
   {
@@ -628,22 +628,20 @@ a veces calma, a veces marea alta,
 pero nunca dejas de ser el mismo mar.
 Y a mí me gusta el mar entero, no solo cuando está quieto.
 
-No hay nada que firmar ni nada a lo que estés obligada.
-Solo queda una pregunta, y la respuesta es tuya:
+Ahora la respuesta es tuya, y es muy simple:
 
-¿Crees que esto, con calma, todavía se puede construir?
+Si me quieres de vuelta y me dejas cambiar para ti,
+mándame una captura de tus respuestas.
 
-Si crees que sí, puedes reenviarme tus respuestas.
-Si crees que no, está bien dejarlo así.
+Si no me quieres de vuelta,
+no me mandes nada. Con tu silencio ya sabré la respuesta.
 
-Las dos orillas están bien. Tú eliges a cuál llegar.`;
+No tienes que explicarme. Lo que elijas, lo voy a respetar.`;
 
   escribir(texto, ()=>{
     mostrarOpciones([
-      { txt:"Creo que sí se puede", clase:"",
-        onClick: mostrarResumen },
-      { txt:"Prefiero dejarlo así", clase:"azul",
-        onClick: mostrarDespedida }
+      { txt:"Ver mis respuestas para enviarlas", clase:"",
+        onClick: mostrarResumen }
     ]);
   });
 }
@@ -656,7 +654,7 @@ function mostrarResumen(){
   elTexto.innerHTML =
     `<p class="resumen-titulo">Estas fueron tus respuestas 💙</p>` +
     `<div class="resumen-lista">${html}</div>` +
-    `<p class="resumen-nota">Toma una captura de esto y reenvíamela.<br>Con eso basta. Yo voy a entender.</p>`;
+    `<p class="resumen-nota">Si me quieres de vuelta y me dejas cambiar para ti,<br>toma una captura de esto y mándamela.<br><br>Si no, no me mandes nada. Tu silencio ya me lo dirá.</p>`;
 
   elOpc.classList.remove("visible");
   elOpc.innerHTML = "";
@@ -666,26 +664,6 @@ function mostrarResumen(){
         onClick:()=>{ respuestas.length=0; idx=0; document.getElementById("tarjeta").classList.remove("final"); render(); } }
     ]);
   }, 500);
-}
-
-function mostrarDespedida(){
-  const texto =
-`Está bien. Gracias por leer hasta aquí.
-
-Solo quería que lo supieras, no retenerte.
-El mar no se queda con nadie a la fuerza;
-deja ir y sigue siendo mar.
-
-Me quedo tranquila de haberlo dicho, y te deseo lo mejor. De verdad.
-
-Cuídate.`;
-
-  escribir(texto, ()=>{
-    mostrarOpciones([
-      { txt:"Volver a empezar ↺",
-        onClick:()=>{ respuestas.length=0; idx=0; document.getElementById("tarjeta").classList.remove("final"); render(); } }
-    ]);
-  });
 }
 
 // Evita que texto escrito por ella rompa el HTML
