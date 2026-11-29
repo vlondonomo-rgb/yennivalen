@@ -234,187 +234,227 @@ const pasos = [
     replica:"Mmm... ¿segura?\nDéjame mostrarte algo. Quédate conmigo un momento."
   },
 
-  // ---------- LAS 29 ----------
+  // ---------- LAS 29: pregunta -> párrafo de carta -> pregunta -> párrafo ----------
+
+  // 1 · pregunta
   {
     tipo:"si_no",
     pregunta:"Pensaste que ya me había olvidado de ti, ¿cierto?",
-    siNo:{ si:"Pues te equivocaste. Ni un solo día.", no:"Qué bueno, porque no he podido." }
+    siNo:{ si:"Pues no. Ni un solo día.", no:"Qué bueno. Porque no he podido." }
   },
+  // 2 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`Hola.
+
+Hace rato no sentía algo así por alguien, y de repente llegaste tú y me moviste el mar entero por dentro.`
+  },
+  // 3 · pregunta
   {
     tipo:"si_no",
     pregunta:"¿Creíste que te terminé porque dejé de quererte?",
-    siNo:{ si:"No. Te terminé porque sentí tu desinterés y me dolió. Nunca porque dejara de amarte.",
-           no:"Bien. Porque nunca fue por falta de amor." }
+    siNo:{ si:"No fue eso. Te terminé por miedo, no por falta de amor.",
+           no:"Bien. Nunca fue por falta de amor." }
   },
+  // 4 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`La verdad es que te terminé, sí. Pero no porque dejara de quererte.
+
+Fue más bien lo contrario: te estaba queriendo tanto que me asusté.`
+  },
+  // 5 · pregunta
   {
     tipo:"elegir",
-    pregunta:"Si tuvieras que decir qué buscaba yo contigo, dirías que buscaba...",
+    pregunta:"¿Qué crees que buscaba yo contigo?",
     opciones:[ {txt:"Algo pasajero"}, {txt:"Interés"}, {txt:"Solo lo físico"} ],
-    replica:"Nada de eso. Yo solo quería ser tu novia, tu apoyo, tu compañía. Punto."
+    replica:"Nada de eso. Solo quería compañía, apoyo, tu día contado al final de la tarde. Nada más."
   },
+  // 6 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`Contigo no era nada superficial. No era lujuria, no era interés.
+
+Tengo experiencia, y aun así contigo sentí por primera vez algo que iba más allá de lo banal. Algo hondo, como el mar cuando ya no le ves el fondo.`
+  },
+  // 7 · pregunta
   {
     tipo:"si_no",
-    pregunta:"¿Sabías que podías contarme tu día entero y yo te escuchaba feliz?",
-    siNo:{ si:"Entonces ya sabes lo que perdimos.", no:"Pues sí podías. Siempre." }
+    pregunta:"¿Sabías que podía escucharte el día entero sin cansarme?",
+    siNo:{ si:"Entonces ya sabes lo bonito que era.", no:"Pues sí. Siempre." }
   },
+  // 8 · carta
   {
-    tipo:"si_no",
-    pregunta:"¿Te diste cuenta de que nunca quise que fuéramos dependientes?",
-    siNo:{ si:"Exacto. Quería estar, no asfixiarte.",
-           no:"Nunca quise eso. Solo quería caminar a tu lado, no encima de ti." }
+    tipo:"carta",
+    pregunta:
+`Yo solo quería ser tu compañía. Que me contaras tu día, que me necesitaras un poquito, sin que ninguna se perdiera en la otra.
+
+Quererte sin dejar de ser yo. Estar, sin asfixiarte.`
   },
+  // 9 · pregunta
   {
     tipo:"escribir",
-    pregunta:"Escribe una palabra con la que me recuerdes:",
-    placeholder:"escribe aquí...",
-    replica:"Gracias. Guardo esa palabra."
+    pregunta:"¿Cómo estás hoy, de verdad?",
+    placeholder:"sin filtros...",
+    replica:"Gracias por decírmelo. Ojalá siempre pudiera saberlo."
   },
+  // 10 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`Dices que eres fría, que estás en un mal momento. Yo nunca sentí ese frío.
+
+Donde otros ven hielo, yo sentí calor. El mar en invierno también es mar, y a mí me gusta igual.`
+  },
+  // 11 · pregunta
   {
     tipo:"si_no",
-    pregunta:"¿Pensaste alguna vez que mi cariño era por interés o por dinero?",
-    siNo:{ si:"Jamás lo fue. Nunca te quise por lo económico.",
-           no:"Qué bueno. Nunca fue lujuria ni interés." }
+    pregunta:"¿Pensaste que no he podido pasar la página contigo?",
+    siNo:{ si:"Así es. Contigo no he podido.", no:"Pues no he podido. Con nadie me pasa esto." }
   },
+  // 12 · carta
   {
-    tipo:"si_no",
-    pregunta:"¿Crees que lo nuestro fue solo algo carnal y mundano?",
-    siNo:{ si:"Para mí no. Tú tocaste algo más adentro.",
-           no:"Exacto. Fue más allá de lo mundano." }
+    tipo:"carta",
+    pregunta:
+`Me puse a llorar por ti. Hace mucho que no sentía eso.
+
+Sueño con cosas simples, bobas: una Navidad, un paseo, el mar de fondo y tú al lado. No puedo ni imaginarme eso con otra persona.`
   },
+  // 13 · pregunta
   {
     tipo:"elegir",
     pregunta:"Cuando pienso en ti, ¿en qué crees que pienso?",
     opciones:[ {txt:"En tu cuerpo"}, {txt:"En lo que me diste"}, {txt:"En ti, completa"} ],
-    replica:"Pienso en ti. En ti entera. En lo que eres, no en lo que tengo de ti."
+    replica:"En ti. Completa. En lo que eres, no en lo que tengo de ti."
   },
+  // 14 · carta
   {
-    tipo:"si_no",
-    pregunta:"¿Sabes que no he podido pasar la página contigo como lo haría con otra?",
-    siNo:{ si:"Así es. Contigo no puedo.", no:"Pues no he podido. Con nadie más me pasa esto." }
+    tipo:"carta",
+    pregunta:
+`Aunque en el mundo haya un millón de personas, yo pienso en ti.
+
+No es por forzarlo. Es que quiero vivir muchos momentos a tu lado, y eso no se me quita.`
   },
-  {
-    tipo:"si_no",
-    pregunta:"¿Has pensado en otra persona para reemplazarme... o yo en otra?",
-    siNo:{ si:"Yo no puedo pensar en otra. No quiero.",
-           no:"Yo tampoco. No hay reemplazo para ti." }
-  },
-  {
-    tipo:"escribir",
-    pregunta:"Dime: ¿cómo estás hoy, de verdad?",
-    placeholder:"sin filtros...",
-    replica:"Gracias por decirme. Ojalá siempre pudiera saber cómo estás."
-  },
-  {
-    tipo:"si_no",
-    pregunta:"¿Sientes que eres una persona fría?",
-    siNo:{ si:"Yo nunca sentí frío contigo. Sentí calor donde los demás ven hielo.",
-           no:"Bien. Porque yo vi calidez donde tú crees que hay frío." }
-  },
-  {
-    tipo:"si_no",
-    pregunta:"¿Estás pasando por un mal momento y crees que no se nota?",
-    siNo:{ si:"Se nota, y por eso quería estar. Para acompañarte, no para juzgarte.",
-           no:"Igual, si algún día lo pasas, yo quería ser ese lugar seguro." }
-  },
-  {
-    tipo:"elegir",
-    pregunta:"¿Qué querías tú de mí, crees?",
-    opciones:[ {txt:"Que te presionara"}, {txt:"Que te cambiara"}, {txt:"Que te quisiera así"} ],
-    replica:"Solo quería quererte así como eres. Sin cambiarte nada."
-  },
-  {
-    tipo:"si_no",
-    pregunta:"¿Crees que te hablo así porque te odio?",
-    siNo:{ si:"No. Te lo dije: son 29 formas de decir 'te odio'... pero mírame bien.",
-           no:"Exacto. Lee entre líneas." }
-  },
-  {
-    tipo:"si_no",
-    pregunta:"¿Entendiste que cada 'te odio' aquí significa justo lo contrario?",
-    siNo:{ si:"Sí. Cada uno es un 'te quiero' disfrazado.",
-           no:"Pues lo es. Cada uno. Todos." }
-  },
-  {
-    tipo:"escribir",
-    pregunta:"Si pudieras devolver el tiempo, ¿qué me dirías?",
-    placeholder:"lo que no dijiste...",
-    replica:"Yo también tengo cosas que no te dije. Por eso hice todo esto."
-  },
+  // 15 · pregunta
   {
     tipo:"si_no",
     pregunta:"¿Te dijeron alguna vez que eras dos personas, Yenni y Valentina?",
-    siNo:{ si:"Pues te mintieron un poquito. Ahora te explico.",
-           no:"Qué bueno. Porque ahora te voy a mostrar algo importante." }
+    siNo:{ si:"Pues no lo eres. Ahora te explico.",
+           no:"Qué bueno. Porque quiero mostrarte algo." }
   },
+  // 16 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`Me dijeron que me gustaba Valentina pero no Yenni. Como si fueras dos.
+
+Pero el mar no es dos mares por tener días de calma y días de tormenta. Es uno solo. Y a mí me gusta el mar entero.`
+  },
+  // 17 · pregunta
   {
     tipo:"elegir",
-    pregunta:"Dime: ¿a cuál de las dos crees que yo quería?",
+    pregunta:"Dime: ¿a cuál de las dos crees que yo prefería?",
     opciones:[ {txt:"A Valentina"}, {txt:"A Yenni"} ],
-    replica:"Trampa. No elegí ninguna... porque te quería a las dos. Osea, a ti."
+    replica:"A ninguna por separado. Porque eres una sola, y así, entera, me gustas."
   },
+  // 18 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`No hay que escoger entre tus olas buenas y tus olas difíciles.
+
+El amor no parte a nadie en dos. El amor abraza el mar completo, con marea alta y con calma.`
+  },
+  // 19 · pregunta
+  {
+    tipo:"escribir",
+    pregunta:"Si pudieras decirme algo ahora mismo, ¿qué sería?",
+    placeholder:"lo que sientas...",
+    replica:"Gracias. Yo también tenía cosas guardadas. Por eso hice todo esto."
+  },
+  // 20 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`Pensaste que dejaste de gustarme porque no teníamos tiempo de vernos.
+
+No era el tiempo. No era estar ocupada. Era que te quería cerca, y creí que tú no me querías cerca a mí.`
+  },
+  // 21 · pregunta
   {
     tipo:"si_no",
-    pregunta:"¿Creíste que yo prefería a 'la cálida' y rechazaba a 'la fría'?",
-    siNo:{ si:"No. Yo te quiero completa, con tus días buenos y tus días grises.",
-           no:"Exacto. No se puede partir a una persona en dos." }
+    pregunta:"¿Creíste que todo esto es un reproche?",
+    siNo:{ si:"No lo es. Lo que pasó, pasó. Solo quería expresarlo.",
+           no:"Exacto. No es reclamo. Es lo que no supe decirte a tiempo." }
   },
+  // 22 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`No sabía acompañarte cuando te cerrabas, y me alejaba. Tú también te alejabas cuando el día te pesaba.
+
+Ninguna de las dos lo hizo perfecto. Y está bien. Las mareas también chocan a veces.`
+  },
+  // 23 · pregunta
   {
     tipo:"si_no",
-    pregunta:"¿Sabes que una persona no se divide en 'la buena' y 'la mala'?",
-    siNo:{ si:"Así es. Eres una sola, y a esa una sola es a la que quiero.",
-           no:"Bien. Porque amar no es escoger un pedazo de alguien." }
+    pregunta:"¿Guardarías un pequeño rastro de mí?",
+    siNo:{ si:"Entonces no todo se perdió en la orilla.", no:"Yo igual guardo un montón de ti." }
   },
+  // 24 · carta
   {
-    tipo:"elegir",
-    pregunta:"Entonces, ¿quién eres tú, de verdad?",
-    opciones:[ {txt:"Yenni"}, {txt:"Valentina"}, {txt:"Las dos: yo"} ],
-    replica:"Esa es. Las dos. Tú. Completa. Así te quiero."
+    tipo:"carta",
+    pregunta:
+`Hay voces a mi alrededor que opinan de ti. Yo todavía estoy aprendiendo cuánto dejar que opinen de lo que ven desde afuera.
+
+Esa parte me toca trabajarla a mí. Porque lo que viví contigo pesa más que lo que otros creen ver.`
   },
-  {
-    tipo:"si_no",
-    pregunta:"¿El amor, para ti, se trata de separar y escoger?",
-    siNo:{ si:"Yo creo que no. El amor une, no parte en dos.",
-           no:"Exacto. El amor no separa. El amor abraza lo entero." }
-  },
+  // 25 · pregunta
   {
     tipo:"si_no",
-    pregunta:"¿Pensaste que te estaba reprochando algo en todo esto?",
-    siNo:{ si:"No es reproche. Lo que pasó, pasó. Solo quería que lo entendieras.",
-           no:"Qué bueno. Esto no es un reclamo, es lo que no supe decirte." }
+    pregunta:"¿Sabes que todavía quiero crecer, aprender, ser mejor?",
+    siNo:{ si:"Así es. Por mí, y ojalá también para algo con sentido.",
+           no:"Pues sí. Me quiero construir mejor de lo que fui." }
   },
+  // 26 · carta
+  {
+    tipo:"carta",
+    pregunta:
+`Ahora mismo no podría sostener una relación. Lo sé y soy honesta con eso.
+
+Pero me quiero construir. Ser mejor, calmar mi propio mar, aprender a quedarme cuando la marea sube.`
+  },
+  // 27 · pregunta
   {
     tipo:"escribir",
     pregunta:"¿Qué sientes justo ahora, leyendo esto?",
     placeholder:"lo que sea...",
     replica:"Gracias por sentir. Eso ya es mucho."
   },
+  // 28 · carta
   {
-    tipo:"si_no",
-    pregunta:"¿Guardarías un rastro de mí, aunque sea pequeño?",
-    siNo:{ si:"Entonces no todo se perdió.", no:"Yo igual guardo un montón de ti." }
+    tipo:"carta",
+    pregunta:
+`Tú tocaste mi corazón, y eso no se devuelve fácil.
+
+Aunque tenga mil detrás, solo pienso en ti. Y quería que lo supieras, sin pedirte nada.`
   },
+  // 29 · PREGUNTA FINAL - en primera persona, cierre de la carta
   {
-    tipo:"si_no",
-    pregunta:"¿Sabes que no me voy a perdonar fácil el haberte dejado escapar?",
-    siNo:{ si:"Es la verdad.", no:"Pues es así. No me lo voy a perdonar." }
-  },
-  {
-    // PREGUNTA FINAL (#29) - en primera persona, la voz de ella
     tipo:"final_texto",
     pregunta:
-`Última. Y es la más honesta. Esta te la digo yo.
+`Última. Y es la más honesta.
 
-Te terminé, es cierto. Pero nunca dejé de quererte.
+A mí sí me gustaría estar contigo. Pero no sé si tú quieres lo mismo, ni si querrías aprender, conmigo, a navegar los días difíciles.
 
-No era el tiempo. No era estar ocupada. Era que te quería cerca, y creí que tú no me querías cerca a mí.
+Hay mucho que yo también tengo que trabajar. Y está bien no saberlo todo todavía.
 
-Aquí ninguno tiene toda la razón: tú te alejas cuando te estresas, y yo aprendí a leer tu enojo como un abandono. Los dos tendríamos algo que mejorar.
+No te pido volver. No te exijo nada.
 
-Mis amigas opinan de ti. A veces me hacen dudar. Pero todavía estoy aprendiendo hasta dónde es sano dejar que otros opinen de lo que ven desde afuera, y eso me toca trabajarlo a mí. Porque lo que viví contigo pesa más que lo que otros creen ver.
-
-A mí sí me gustaría estar contigo. Pero no sé si tú quieres lo mismo, ni si estarías dispuesta a cambiar algunas cosas para que esta vez funcione. Hay mucho que yo también tengo que aprender. Y está bien no saberlo todo todavía.
-
-No te pido volver. No te exijo nada. Solo quería ser honesta contigo.`,
+Solo quería ser honesta, soltar esto al mar, y dejar que tú decidas qué hacer con la ola.`,
     boton:"Continuar ➜"
   }
 
@@ -530,6 +570,13 @@ function render(){
         respuestas.push({q:p.pregunta,a: val || "(no respondió)"});
         replicaYAvanzar(p.replica);
       });
+    }
+
+    else if(p.tipo === "carta"){
+      // Párrafo de la carta (expresivo). No guarda respuesta, solo deja seguir.
+      mostrarOpciones([
+        { txt: p.boton || "Seguir ➜", clase:"azul", onClick: avanzar }
+      ]);
     }
 
     else if(p.tipo === "final_texto"){
