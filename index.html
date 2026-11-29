@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forma #29</title>
+<style>
+  :root{
+    --azul-bb:#bfe3ff;        /* fondo azul bebé (su color) */
+    --azul-bb-2:#a9d6fb;
+    --verde-claro:#9be3b0;    /* tu color (detalles) */
+    --verde-claro-2:#7fd79a;
+    --tinta:#1a1a1a;          /* negro máquina de escribir */
+    --tinta-suave:#333;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{ height:100%; }
+
+  body{
+    background:
+      radial-gradient(circle at 20% 10%, #d6efff 0%, transparent 55%),
+      radial-gradient(circle at 85% 90%, #cdeaff 0%, transparent 55%),
+      var(--azul-bb);
+    color:var(--tinta);
+    font-family:"Courier New", Courier, monospace;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+  }
+
+  .tarjeta{
+    width:100%;
+    max-width:620px;
+    background:rgba(255,255,255,0.55);
+    border:2px solid rgba(26,26,26,0.25);
+    border-radius:18px;
+    padding:48px 30px 38px;
+    box-shadow:0 18px 40px rgba(60,110,160,0.25);
+    backdrop-filter:blur(2px);
+    position:relative;
+  }
+
+  .sello{
+    position:absolute;
+    top:-16px; left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    max-width:440px;
+    text-align:center;
+    background:var(--verde-claro);
+    color:var(--tinta);
+    border:2px solid rgba(26,26,26,0.35);
+    border-radius:999px;
+    padding:6px 16px;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:.5px;
+    line-height:1.3;
+  }
+
+  .texto{
+    font-size:19px;
+    line-height:1.7;
+    min-height:120px;
+    white-space:pre-wrap;
+    margin:10px 0 24px;
+  }
+
+  /* cursor parpadeante del typewriter */
+  .cursor{
+    display:inline-block;
+    width:10px;
+    margin-left:2px;
+    animation:parpadeo 0.9s steps(1) infinite;
+  }
+  @keyframes parpadeo{ 50%{ opacity:0; } }
+
+  .opciones{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    opacity:0;
+    transition:opacity .4s ease;
+  }
+  .opciones.visible{ opacity:1; }
+
+  button.op{
+    font-family:inherit;
+    font-size:16px;
+    cursor:pointer;
+    padding:12px 22px;
+    border-radius:12px;
+    border:2px solid rgba(26,26,26,0.4);
+    background:#ffffff;
+    color:var(--tinta);
+    transition:transform .12s ease, background .2s ease;
+  }
+  button.op:hover{ transform:translateY(-2px); background:var(--verde-claro); }
+  button.op.azul:hover{ background:var(--azul-bb-2); }
+
+  .campo{
+    width:100%;
+    font-family:inherit;
+    font-size:16px;
+    padding:12px 14px;
+    border-radius:12px;
+    border:2px solid rgba(26,26,26,0.4);
+    background:#fff;
+    color:var(--tinta);
+    margin-bottom:12px;
+  }
+
+  .progreso{
+    text-align:center;
+    font-size:12px;
+    letter-spacing:1px;
+    margin-top:18px;
+    color:var(--tinta-suave);
+    opacity:.7;
+  }
+
+  .corazon{ color:#e26d8a; }
+
+  /* portada */
+  .portada{
+    width:100%;
+    max-width:620px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:22px;
+  }
+  .portada-img{
+    width:100%;
+    max-width:460px;
+    border-radius:18px;
+    box-shadow:0 18px 44px rgba(50,40,90,0.4);
+    display:block;
+  }
+  .portada-fallback{
+    display:none;
+    background:rgba(255,255,255,0.7);
+    border:2px dashed rgba(26,26,26,0.4);
+    border-radius:14px;
+    padding:22px;
+    text-align:center;
+    font-size:15px;
+    line-height:1.6;
+    max-width:460px;
+  }
+  .portada-btn{ font-size:18px; padding:14px 34px; }
+
+  /* resumen final de respuestas */
+  .resumen-titulo{ font-size:19px; font-weight:bold; text-align:center; margin-bottom:14px; }
+  .resumen-lista{
+    max-height:46vh;
+    overflow-y:auto;
+    text-align:left;
+    padding-right:8px;
+    border-top:1px dashed rgba(26,26,26,0.3);
+    border-bottom:1px dashed rgba(26,26,26,0.3);
+    padding:12px 8px;
+  }
+  .resumen-lista .item{ font-size:15px; margin-bottom:12px; line-height:1.5; }
+  .resumen-lista .resp{ color:#2f7d4a; font-weight:bold; }
+  .resumen-nota{ font-size:14px; text-align:center; margin-top:16px; opacity:.85; }
+
+  /* final */
+  .final .texto{ font-size:20px; }
+  .btn-enviar{
+    display:block;
+    margin:8px auto 0;
+    background:var(--verde-claro-2);
+  }
+  @media (max-width:480px){
+    .texto{ font-size:17px; }
+    .tarjeta{ padding:34px 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- PORTADA: usa tu foto (guárdala como portada.jpg junto a este archivo) -->
+  <div class="portada" id="portada">
+    <img src="https://i.postimg.cc/tT95gB9j/portada-jpg.jpg" alt="" class="portada-img"
+         onerror="this.style.display='none'; document.getElementById('portada-fallback').style.display='block';" />
+    <p id="portada-fallback" class="portada-fallback">
+      (No se pudo cargar la foto. Revisa tu conexión a internet.)
+    </p>
+    <button class="op azul portada-btn" id="btn-abrir">Abrir 💜</button>
+  </div>
+
+  <div class="tarjeta" id="tarjeta" style="display:none;">
+    <div class="sello">29 de 30 formas de decir te odio mucho</div>
+    <div class="texto" id="texto"><span class="cursor">|</span></div>
+    <div class="opciones" id="opciones"></div>
+    <div class="progreso" id="progreso"></div>
+  </div>
+
+<script>
+/* ===========================================================
+   CONFIGURACIÓN QUE PUEDES EDITAR FÁCIL
+   =========================================================== */
+
+// Canción-premio del final (nombre y artista, NO la letra)
+const CANCION_PREMIO = "Un millón como tú";
+const ARTISTA_PREMIO = "Lasso";
+
+/* ===========================================================
+   LAS 29 PREGUNTAS  (redactadas por mí, corrige lo que quieras)
+   Tipos:
+     - "si_no": opciones Sí/No, cada una con una respuesta tuya
+     - "elegir": varias opciones que llevan al mismo mensaje
+     - "escribir": ella escribe algo
+   Campo "replica": lo que aparece después de que responde.
+   =========================================================== */
+
+const pasos = [
+
+  // ---------- INTRO ----------
+  {
+    tipo:"elegir",
+    pregunta:"Antes de empezar... ¿quién eres?",
+    opciones:[
+      { txt:"Yenni", clase:"azul" },
+      { txt:"Valentina", clase:"azul" }
+    ],
+    replica:"Mmm... ¿segura?\nDéjame mostrarte algo. Quédate conmigo un momento."
+  },
+
+  // ---------- LAS 29 ----------
+  {
+    tipo:"si_no",
+    pregunta:"Pensaste que ya me había olvidado de ti, ¿cierto?",
+    siNo:{ si:"Pues te equivocaste. Ni un solo día.", no:"Qué bueno, porque no he podido." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Creíste que te terminé porque dejé de quererte?",
+    siNo:{ si:"No. Te terminé porque sentí tu desinterés y me dolió. Nunca porque dejara de amarte.",
+           no:"Bien. Porque nunca fue por falta de amor." }
+  },
+  {
+    tipo:"elegir",
+    pregunta:"Si tuvieras que decir qué buscaba yo contigo, dirías que buscaba...",
+    opciones:[ {txt:"Algo pasajero"}, {txt:"Interés"}, {txt:"Solo lo físico"} ],
+    replica:"Nada de eso. Yo solo quería ser tu novia, tu apoyo, tu compañía. Punto."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Sabías que podías contarme tu día entero y yo te escuchaba feliz?",
+    siNo:{ si:"Entonces ya sabes lo que perdimos.", no:"Pues sí podías. Siempre." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Te diste cuenta de que nunca quise que fuéramos dependientes?",
+    siNo:{ si:"Exacto. Quería estar, no asfixiarte.",
+           no:"Nunca quise eso. Solo quería caminar a tu lado, no encima de ti." }
+  },
+  {
+    tipo:"escribir",
+    pregunta:"Escribe una palabra con la que me recuerdes:",
+    placeholder:"escribe aquí...",
+    replica:"Gracias. Guardo esa palabra."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Pensaste alguna vez que mi cariño era por interés o por dinero?",
+    siNo:{ si:"Jamás lo fue. Nunca te quise por lo económico.",
+           no:"Qué bueno. Nunca fue lujuria ni interés." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Crees que lo nuestro fue solo algo carnal y mundano?",
+    siNo:{ si:"Para mí no. Tú tocaste algo más adentro.",
+           no:"Exacto. Fue más allá de lo mundano." }
+  },
+  {
+    tipo:"elegir",
+    pregunta:"Cuando pienso en ti, ¿en qué crees que pienso?",
+    opciones:[ {txt:"En tu cuerpo"}, {txt:"En lo que me diste"}, {txt:"En ti, completa"} ],
+    replica:"Pienso en ti. En ti entera. En lo que eres, no en lo que tengo de ti."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Sabes que no he podido pasar la página contigo como lo haría con otra?",
+    siNo:{ si:"Así es. Contigo no puedo.", no:"Pues no he podido. Con nadie más me pasa esto." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Has pensado en otra persona para reemplazarme... o yo en otra?",
+    siNo:{ si:"Yo no puedo pensar en otra. No quiero.",
+           no:"Yo tampoco. No hay reemplazo para ti." }
+  },
+  {
+    tipo:"escribir",
+    pregunta:"Dime: ¿cómo estás hoy, de verdad?",
+    placeholder:"sin filtros...",
+    replica:"Gracias por decirme. Ojalá siempre pudiera saber cómo estás."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Sientes que eres una persona fría?",
+    siNo:{ si:"Yo nunca sentí frío contigo. Sentí calor donde los demás ven hielo.",
+           no:"Bien. Porque yo vi calidez donde tú crees que hay frío." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Estás pasando por un mal momento y crees que no se nota?",
+    siNo:{ si:"Se nota, y por eso quería estar. Para acompañarte, no para juzgarte.",
+           no:"Igual, si algún día lo pasas, yo quería ser ese lugar seguro." }
+  },
+  {
+    tipo:"elegir",
+    pregunta:"¿Qué querías tú de mí, crees?",
+    opciones:[ {txt:"Que te presionara"}, {txt:"Que te cambiara"}, {txt:"Que te quisiera así"} ],
+    replica:"Solo quería quererte así como eres. Sin cambiarte nada."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Crees que te hablo así porque te odio?",
+    siNo:{ si:"No. Te lo dije: son 29 formas de decir 'te odio'... pero mírame bien.",
+           no:"Exacto. Lee entre líneas." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Entendiste que cada 'te odio' aquí significa justo lo contrario?",
+    siNo:{ si:"Sí. Cada uno es un 'te quiero' disfrazado.",
+           no:"Pues lo es. Cada uno. Todos." }
+  },
+  {
+    tipo:"escribir",
+    pregunta:"Si pudieras devolver el tiempo, ¿qué me dirías?",
+    placeholder:"lo que no dijiste...",
+    replica:"Yo también tengo cosas que no te dije. Por eso hice todo esto."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Te dijeron alguna vez que eras dos personas, Yenni y Valentina?",
+    siNo:{ si:"Pues te mintieron un poquito. Ahora te explico.",
+           no:"Qué bueno. Porque ahora te voy a mostrar algo importante." }
+  },
+  {
+    tipo:"elegir",
+    pregunta:"Dime: ¿a cuál de las dos crees que yo quería?",
+    opciones:[ {txt:"A Valentina"}, {txt:"A Yenni"} ],
+    replica:"Trampa. No elegí ninguna... porque te quería a las dos. Osea, a ti."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Creíste que yo prefería a 'la cálida' y rechazaba a 'la fría'?",
+    siNo:{ si:"No. Yo te quiero completa, con tus días buenos y tus días grises.",
+           no:"Exacto. No se puede partir a una persona en dos." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Sabes que una persona no se divide en 'la buena' y 'la mala'?",
+    siNo:{ si:"Así es. Eres una sola, y a esa una sola es a la que quiero.",
+           no:"Bien. Porque amar no es escoger un pedazo de alguien." }
+  },
+  {
+    tipo:"elegir",
+    pregunta:"Entonces, ¿quién eres tú, de verdad?",
+    opciones:[ {txt:"Yenni"}, {txt:"Valentina"}, {txt:"Las dos: yo"} ],
+    replica:"Esa es. Las dos. Tú. Completa. Así te quiero."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿El amor, para ti, se trata de separar y escoger?",
+    siNo:{ si:"Yo creo que no. El amor une, no parte en dos.",
+           no:"Exacto. El amor no separa. El amor abraza lo entero." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Pensaste que te estaba reprochando algo en todo esto?",
+    siNo:{ si:"No es reproche. Lo que pasó, pasó. Solo quería que lo entendieras.",
+           no:"Qué bueno. Esto no es un reclamo, es lo que no supe decirte." }
+  },
+  {
+    tipo:"escribir",
+    pregunta:"¿Qué sientes justo ahora, leyendo esto?",
+    placeholder:"lo que sea...",
+    replica:"Gracias por sentir. Eso ya es mucho."
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Guardarías un rastro de mí, aunque sea pequeño?",
+    siNo:{ si:"Entonces no todo se perdió.", no:"Yo igual guardo un montón de ti." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Sabes que no me voy a perdonar fácil el haberte dejado escapar?",
+    siNo:{ si:"Es la verdad.", no:"Pues es así. No me lo voy a perdonar." }
+  },
+  {
+    tipo:"si_no",
+    pregunta:"¿Entendiste ya toda la fábula? ¿Que nunca hubo dos, solo tú?",
+    siNo:{ si:"Esa es la moraleja. Nunca hubo Yenni vs Valentina. Siempre fuiste tú.",
+           no:"La moraleja es simple: no hay división. Te quiero tal como eres." }
+  }
+
+];
+
+/* ===========================================================
+   MOTOR DEL TYPEWRITER + FLUJO
+   =========================================================== */
+
+const elTexto   = document.getElementById("texto");
+const elOpc     = document.getElementById("opciones");
+const elProg    = document.getElementById("progreso");
+
+let idx = 0;              // paso actual
+const respuestas = [];    // guardamos lo que ella responde
+
+const VEL = 28;           // velocidad de tipeo (ms por letra). Más alto = más lento.
+
+function escribir(txt, cb){
+  elOpc.classList.remove("visible");
+  elOpc.innerHTML = "";
+  elTexto.innerHTML = "";
+  let i = 0;
+  const cursor = '<span class="cursor">|</span>';
+
+  function tick(){
+    const parcial = txt.slice(0, i).replace(/\n/g, "<br>");
+    elTexto.innerHTML = parcial + cursor;
+    i++;
+    if(i <= txt.length){
+      setTimeout(tick, VEL);
+    } else {
+      elTexto.innerHTML = txt.replace(/\n/g,"<br>") + cursor;
+      if(cb) setTimeout(cb, 350);
+    }
+  }
+  tick();
+}
+
+function mostrarOpciones(botones){
+  elOpc.innerHTML = "";
+  botones.forEach(b=>{
+    const btn = document.createElement("button");
+    btn.className = "op" + (b.clase ? " "+b.clase : "");
+    btn.textContent = b.txt;
+    btn.onclick = b.onClick;
+    elOpc.appendChild(btn);
+  });
+  requestAnimationFrame(()=> elOpc.classList.add("visible"));
+}
+
+function mostrarCampo(placeholder, onEnviar){
+  elOpc.innerHTML = "";
+  const input = document.createElement("input");
+  input.className = "campo";
+  input.placeholder = placeholder || "escribe...";
+  const btn = document.createElement("button");
+  btn.className = "op";
+  btn.textContent = "Enviar";
+  btn.onclick = ()=> onEnviar(input.value.trim());
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") onEnviar(input.value.trim()); });
+  elOpc.appendChild(input);
+  elOpc.appendChild(btn);
+  requestAnimationFrame(()=> elOpc.classList.add("visible"));
+  setTimeout(()=> input.focus(), 100);
+}
+
+function progreso(){
+  if(idx === 0){ elProg.textContent = ""; return; }
+  const total = pasos.length - 1; // sin contar intro
+  elProg.textContent = `· ${idx} / ${total} ·`;
+}
+
+function replicaYAvanzar(replica){
+  if(replica && replica.length){
+    escribir(replica, ()=>{
+      mostrarOpciones([{ txt:"Siguiente ➜", onClick: avanzar }]);
+    });
+  } else {
+    avanzar();
+  }
+}
+
+function avanzar(){
+  idx++;
+  if(idx >= pasos.length){ mostrarFinal(); return; }
+  render();
+}
+
+function render(){
+  progreso();
+  const p = pasos[idx];
+
+  escribir(p.pregunta, ()=>{
+
+    if(p.tipo === "si_no"){
+      mostrarOpciones([
+        { txt:"Sí", onClick:()=>{ respuestas.push({q:p.pregunta,a:"Sí"}); replicaYAvanzar(p.siNo.si); } },
+        { txt:"No", onClick:()=>{ respuestas.push({q:p.pregunta,a:"No"}); replicaYAvanzar(p.siNo.no); } }
+      ]);
+    }
+
+    else if(p.tipo === "elegir"){
+      const botones = p.opciones.map(o=>({
+        txt:o.txt, clase:o.clase,
+        onClick:()=>{ respuestas.push({q:p.pregunta,a:o.txt}); replicaYAvanzar(p.replica); }
+      }));
+      mostrarOpciones(botones);
+    }
+
+    else if(p.tipo === "escribir"){
+      mostrarCampo(p.placeholder, (val)=>{
+        respuestas.push({q:p.pregunta,a: val || "(no respondió)"});
+        replicaYAvanzar(p.replica);
+      });
+    }
+  });
+}
+
+function mostrarFinal(){
+  elProg.textContent = "";
+  document.getElementById("tarjeta").classList.add("final");
+
+  const cierre =
+`Respondiste las 29.
+Veintinueve formas de decir "te odio"
+que en realidad eran otra cosa.
+
+La moraleja es simple:
+nunca hubo dos personas.
+Nunca hubo que escoger entre Yenni y Valentina.
+Siempre fue una sola. Y así, entera, era suficiente.
+
+El amor no se trata de separar.
+No parte a nadie en dos.
+
+Hay un premio por llegar hasta aquí:
+busca "${CANCION_PREMIO}" de ${ARTISTA_PREMIO}
+y escúchala completa. Sin apurarte.
+
+Él la dejó para ti.`;
+
+  escribir(cierre, ()=>{
+    mostrarOpciones([{ txt:"Continuar ➜", onClick: mostrarDecision }]);
+  });
+}
+
+// Bifurcación honesta y serena. Obliga a una decisión explícita (acuse de recibo).
+function mostrarDecision(){
+  const texto =
+`Llegaste hasta el final. Eso ya dice algo.
+
+No hay nada que firmar ni nada a lo que estés obligada.
+Solo queda una pregunta, y la respuesta es tuya:
+
+¿Crees que esto, con amor, todavía se puede salvar?
+
+Si crees que sí, puedes reenviarle tus respuestas.
+Si crees que no, está bien dejarlo así.
+
+Elige una. Cualquiera de las dos está bien.`;
+
+  escribir(texto, ()=>{
+    mostrarOpciones([
+      { txt:"Creo que sí se puede", clase:"",
+        onClick: mostrarResumen },
+      { txt:"Prefiero dejarlo así", clase:"azul",
+        onClick: mostrarDespedida }
+    ]);
+  });
+}
+
+function mostrarResumen(){
+  const html = respuestas
+    .map((r,i)=> `<p class="item"><strong>${i+1}.</strong> ${escaparHTML(r.q)}<br><span class="resp">➜ ${escaparHTML(r.a)}</span></p>`)
+    .join("");
+
+  elTexto.innerHTML =
+    `<p class="resumen-titulo">Estas fueron tus respuestas 💙</p>` +
+    `<div class="resumen-lista">${html}</div>` +
+    `<p class="resumen-nota">Toma una captura de esto y reenvíasela.<br>Con eso basta. Él va a entender.</p>`;
+
+  elOpc.classList.remove("visible");
+  elOpc.innerHTML = "";
+  setTimeout(()=>{
+    mostrarOpciones([
+      { txt:"Volver a empezar ↺",
+        onClick:()=>{ respuestas.length=0; idx=0; document.getElementById("tarjeta").classList.remove("final"); render(); } }
+    ]);
+  }, 500);
+}
+
+function mostrarDespedida(){
+  const texto =
+`Está bien. Gracias por leer hasta aquí.
+
+Él solo quería que lo supieras, no retenerte.
+Se queda tranquilo de haberlo dicho, y te desea lo mejor. De verdad.
+
+Cuídate.`;
+
+  escribir(texto, ()=>{
+    mostrarOpciones([
+      { txt:"Volver a empezar ↺",
+        onClick:()=>{ respuestas.length=0; idx=0; document.getElementById("tarjeta").classList.remove("final"); render(); } }
+    ]);
+  });
+}
+
+// Evita que texto escrito por ella rompa el HTML
+function escaparHTML(str){
+  return String(str)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+// arranque: desde la portada (la foto) se abre el juego
+document.getElementById("btn-abrir").addEventListener("click", ()=>{
+  document.getElementById("portada").style.display = "none";
+  document.getElementById("tarjeta").style.display = "block";
+  escribir("Hola.\nEsto son 29 preguntas. Solo 29.\nAlguien las dejó aquí para ti. Tómate tu tiempo.", ()=>{
+    mostrarOpciones([{ txt:"Empezar", clase:"azul", onClick:()=>{ idx=0; render(); } }]);
+  });
+});
+</script>
+</body>
+</html>
