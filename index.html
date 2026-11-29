@@ -399,10 +399,23 @@ const pasos = [
     siNo:{ si:"Es la verdad.", no:"Pues es así. No me lo voy a perdonar." }
   },
   {
-    tipo:"si_no",
-    pregunta:"¿Entendiste ya toda la fábula? ¿Que nunca hubo dos, solo tú?",
-    siNo:{ si:"Esa es la moraleja. Nunca hubo Yenni vs Valentina. Siempre fuiste tú.",
-           no:"La moraleja es simple: no hay división. Te quiero tal como eres." }
+    // PREGUNTA FINAL (#29) - en primera persona, la voz de ella
+    tipo:"final_texto",
+    pregunta:
+`Última. Y es la más honesta. Esta te la digo yo.
+
+Te terminé, es cierto. Pero nunca dejé de quererte.
+
+No era el tiempo. No era estar ocupada. Era que te quería cerca, y creí que tú no me querías cerca a mí.
+
+Aquí ninguno tiene toda la razón: tú te alejas cuando te estresas, y yo aprendí a leer tu enojo como un abandono. Los dos tendríamos algo que mejorar.
+
+Mis amigas opinan de ti. A veces me hacen dudar. Pero todavía estoy aprendiendo hasta dónde es sano dejar que otros opinen de lo que ven desde afuera, y eso me toca trabajarlo a mí. Porque lo que viví contigo pesa más que lo que otros creen ver.
+
+A mí sí me gustaría estar contigo. Pero no sé si tú quieres lo mismo, ni si estarías dispuesta a cambiar algunas cosas para que esta vez funcione. Hay mucho que yo también tengo que aprender. Y está bien no saberlo todo todavía.
+
+No te pido volver. No te exijo nada. Solo quería ser honesta contigo.`,
+    boton:"Continuar ➜"
   }
 
 ];
@@ -518,6 +531,13 @@ function render(){
         replicaYAvanzar(p.replica);
       });
     }
+
+    else if(p.tipo === "final_texto"){
+      // Solo muestra el texto (en primera persona) y un botón para avanzar al cierre.
+      mostrarOpciones([
+        { txt: p.boton || "Continuar ➜", onClick: avanzar }
+      ]);
+    }
   });
 }
 
@@ -533,16 +553,18 @@ que en realidad eran otra cosa.
 La moraleja es simple:
 nunca hubo dos personas.
 Nunca hubo que escoger entre Yenni y Valentina.
-Siempre fue una sola. Y así, entera, era suficiente.
+Siempre fuiste una sola. Y así, entera, eras suficiente.
 
 El amor no se trata de separar.
 No parte a nadie en dos.
+Como el mar, que es uno solo
+aunque tenga mil olas distintas.
 
 Hay un premio por llegar hasta aquí:
 busca "${CANCION_PREMIO}" de ${ARTISTA_PREMIO}
 y escúchala completa. Sin apurarte.
 
-Él la dejó para ti.`;
+La dejé para ti.`;
 
   escribir(cierre, ()=>{
     mostrarOpciones([{ txt:"Continuar ➜", onClick: mostrarDecision }]);
@@ -554,15 +576,20 @@ function mostrarDecision(){
   const texto =
 `Llegaste hasta el final. Eso ya dice algo.
 
+Tú siempre fuiste como el mar:
+a veces calma, a veces marea alta,
+pero nunca dejas de ser el mismo mar.
+Y a mí me gusta el mar entero, no solo cuando está quieto.
+
 No hay nada que firmar ni nada a lo que estés obligada.
 Solo queda una pregunta, y la respuesta es tuya:
 
-¿Crees que esto, con amor, todavía se puede salvar?
+¿Crees que esto, con calma, todavía se puede construir?
 
-Si crees que sí, puedes reenviarle tus respuestas.
+Si crees que sí, puedes reenviarme tus respuestas.
 Si crees que no, está bien dejarlo así.
 
-Elige una. Cualquiera de las dos está bien.`;
+Las dos orillas están bien. Tú eliges a cuál llegar.`;
 
   escribir(texto, ()=>{
     mostrarOpciones([
@@ -582,7 +609,7 @@ function mostrarResumen(){
   elTexto.innerHTML =
     `<p class="resumen-titulo">Estas fueron tus respuestas 💙</p>` +
     `<div class="resumen-lista">${html}</div>` +
-    `<p class="resumen-nota">Toma una captura de esto y reenvíasela.<br>Con eso basta. Él va a entender.</p>`;
+    `<p class="resumen-nota">Toma una captura de esto y reenvíamela.<br>Con eso basta. Yo voy a entender.</p>`;
 
   elOpc.classList.remove("visible");
   elOpc.innerHTML = "";
@@ -598,8 +625,11 @@ function mostrarDespedida(){
   const texto =
 `Está bien. Gracias por leer hasta aquí.
 
-Él solo quería que lo supieras, no retenerte.
-Se queda tranquilo de haberlo dicho, y te desea lo mejor. De verdad.
+Solo quería que lo supieras, no retenerte.
+El mar no se queda con nadie a la fuerza;
+deja ir y sigue siendo mar.
+
+Me quedo tranquila de haberlo dicho, y te deseo lo mejor. De verdad.
 
 Cuídate.`;
 
